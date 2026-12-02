@@ -15,7 +15,9 @@ return new class extends Migration
             $table->id();
             $table->foreignId('role_id')->constrained('roles');
 
-            $table->string('name', 250);
+            $table->string('name', 100);
+            $table->string('lastname', 100)->nullable();
+            $table->string('phone', 20)->nullable();
             $table->string('email', 150)->unique();
             $table->string('password', 250);
             $table->boolean('active')->default(true);
