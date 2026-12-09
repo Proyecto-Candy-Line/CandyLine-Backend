@@ -40,9 +40,9 @@ class UserFactory extends Factory
         return $this->withRole('vendedor');
     }
 
-    public function domiciliario(): static
+    public function mensajero(): static
     {
-        return $this->withRole('domiciliario');
+        return $this->withRole('mensajero');
     }
 
     private function withRole(string $roleName): static

@@ -1,10 +1,12 @@
 <?php
 
+use App\Http\Middleware\CheckRole;
+use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Auth\AuthenticationException;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
-use Illuminate\Auth\Access\AuthorizationException;
-use Illuminate\Auth\AuthenticationException;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -17,9 +19,11 @@ return Application::configure(basePath: dirname(__DIR__))
     )
 
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->alias([
+            'role' => CheckRole::class,
+        ]);
     })
-    
+
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->render(function (
             AuthenticationException $exception,
@@ -33,6 +37,19 @@ return Application::configure(basePath: dirname(__DIR__))
                 'message' => 'No autenticado.',
                 'hint' => 'Proporcione un token válido en Authorization: Bearer <token>',
             ], Response::HTTP_UNAUTHORIZED);
+        });
+
+        $exceptions->render(function (
+            NotFoundHttpException $exception,
+            Request $request
+        ) {
+            if (! $request->is('api/*')) {
+                return null;
+            }
+
+            return response()->json([
+                'message' => 'No se encontró el recurso solicitado.',
+            ], Response::HTTP_NOT_FOUND);
         });
 
         $exceptions->render(function (

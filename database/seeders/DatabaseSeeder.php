@@ -19,7 +19,7 @@ class DatabaseSeeder extends Seeder
     foreach ([
         'administrador' => 'Administrador',
         'vendedor' => 'Vendedor',
-        'domiciliario' => 'Domiciliario',
+        'mensajero' => 'Mensajero',
     ] as $name => $description) {
         Role::firstOrCreate(
             ['name' => $name],
